@@ -7,7 +7,6 @@ import "../../Styles/General.css";
 export default function General() {
   const [selectedTheme, setSelectedTheme] = useState("kurama");
 
-  // Theme options with preview colors - memoized to prevent re-renders
   const themes = useMemo(
     () => [
       {
@@ -68,7 +67,6 @@ export default function General() {
     []
   );
 
-  // Apply theme to CSS variables - memoized callback
   const applyTheme = useCallback(
     (themeId) => {
       const theme = themes.find((t) => t.id === themeId);
@@ -78,19 +76,16 @@ export default function General() {
         root.style.setProperty("--kurama-dark-orange", theme.secondaryColor);
         root.style.setProperty("--kurama-gold", theme.accentColor);
 
-        // Also update some additional theme variables for immediate effect
         root.style.setProperty("--primary-color", theme.primaryColor);
         root.style.setProperty("--secondary-color", theme.secondaryColor);
         root.style.setProperty("--accent-color", theme.accentColor);
 
-        // Save theme preference
         localStorage.setItem("kurawind-theme", themeId);
       }
     },
     [themes]
   );
 
-  // Load saved theme on component mount
   useEffect(() => {
     const savedTheme = localStorage.getItem("kurawind-theme");
     if (savedTheme && themes.find((t) => t.id === savedTheme)) {
